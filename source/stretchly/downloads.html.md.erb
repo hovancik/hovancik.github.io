@@ -7,7 +7,7 @@ description: 'Downloads'
 <%= partial '/partials/header' %>
 <%= partial '/partials/stretchly_header' %>
 
-## Downloads [![GitHub All Releases](https://img.shields.io/github/downloads/hovancik/stretchly/total)](https://github.com/hovancik/stretchly/releases) [![Packaging status](https://repology.org/badge/tiny-repos/stretchly.svg)](https://repology.org/project/stretchly/versions)
+## Downloads [![GitHub All Releases](https://img.shields.io/github/downloads/hovancik/stretchly/total)](https://github.com/hovancik/stretchly/releases) [![Repository families packaging Stretchly on Repology](https://img.shields.io/repology/repositories/stretchly?label=repository%20families)](https://repology.org/project/stretchly/versions)
 
 The latest official **installers** and **portable versions** for macOS, Windows and Linux can be found at [Github Releases](https://github.com/hovancik/stretchly/releases) page. For supported versions of your OS check [Electron's supported versions](https://github.com/electron/electron/blob/main/README.md#platform-support). Read on for details of specific OSes.
 
@@ -15,9 +15,9 @@ Following sections link some individual files for a simplicity.
 
 ### macOS
 
-Requires macOS Monterey (12) or later.
+Requires macOS Ventura (13) or later.
 
-Download the [DMG file](https://github.com/hovancik/stretchly/releases/download/v1.22.1/Stretchly-1.22.1.dmg) or [Arm64 DMG file](https://github.com/hovancik/stretchly/releases/download/v1.22.1/Stretchly-1.22.1-arm64.dmg).
+Download the [DMG file](https://github.com/hovancik/stretchly/releases/download/v1.23.0/Stretchly-1.23.0.dmg) or [Arm64 DMG file](https://github.com/hovancik/stretchly/releases/download/v1.23.0/Stretchly-1.23.0-arm64.dmg).
 
 It is recommended to install *Stretchly* with [Homebrew tap](https://github.com/hovancik/homebrew-stretchly) by running the following command.
 See [Application Signing](#application-signing) for details.
@@ -45,7 +45,7 @@ If you're using [Alfred](https://www.alfredapp.com) or [Raycast](https://www.ray
 
 #### Application Signing
 
-*Stretchly* is not signed (due to its costs and me not owning supported Apple device) so you will need to use a workaround for the first run. The workaround
+*Stretchly* is only ad-hoc signed (due to its costs and me not owning supported Apple device) so you will need to use a workaround for the first run. The workaround
 depends on if you're running an Intel or Apple Silicon chip.
 
 - **Intel Chips**: [Open a Mac app from an unidentified developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac).
@@ -59,7 +59,7 @@ Not sure which chip your computer has? [Here's how to tell](https://support.appl
 
 ### Windows
 
-Download the [installer](https://github.com/hovancik/stretchly/releases/download/v1.22.1/Stretchly-Setup-1.22.1.exe).
+Download the [installer](https://github.com/hovancik/stretchly/releases/download/v1.23.0/Stretchly-Setup-1.23.0.exe).
 
 You can also install *Stretchly* with [Chocolatey](https://chocolatey.org) by running the following command from the command line or from PowerShell:
 ```powershell
@@ -77,9 +77,9 @@ You can install it by running:
 winget install -e --id Stretchly.Stretchly
 ```
 
-Stretchly can be also found at official [Microsoft Store](https://apps.microsoft.com/store/detail/stretchly/9PP2B76LQQBN?hl=en-us&gl=us).
+[Get Stretchly from the Microsoft Store](https://apps.microsoft.com/store/detail/stretchly/9PP2B76LQQBN?hl=en-us&gl=us).
 
-You can install *Stretchly* for all users silently by running this as administrator:
+To install *Stretchly* silently for all users, open Command Prompt as administrator in the download folder. Replace `installer.exe` in this command with the name of the Stretchly setup file you downloaded:
 ```cmd
 installer.exe /S /allusers
 ```
