@@ -12,7 +12,7 @@ description: 'About'
 - [Default behavior](#default-behavior)
 - [Preferences](#preferences)
 - [Advanced Preferences](#advanced-preferences)
-- [Contributor Preferences](#contributor-preferences)
+- [Support Stretchly](#support-stretchly)
 - [Development](#development)
 - [Known issues](#known-issues)
 - [Contributors](#contributors)
@@ -25,7 +25,7 @@ When you run *Stretchly* for the first time, you are presented with a Welcome wi
 
 <img src="/stretchly/img/welcome.png" style="height:500px;">
 
-*Stretchly* itself lives in your tray, only displaying a reminder window from time to time, which contains an idea for a break.
+*Stretchly* runs in the background, displaying a reminder window from time to time with an idea for a break.
 
 <img src="/stretchly/img/minibreak.png" style="height:500px;">
 
@@ -41,13 +41,20 @@ When a break starts, you can postpone it once for 2 minutes (Mini breaks) or 5 m
 
 <img src="/stretchly/img/skip.png" style="height:500px;">
 
-Clicking the *Stretchly* icon in your tray area will display the current status of breaks, provide menu items with extra functionality, and link to the Preferences.
+Where supported, hover over the *Stretchly* icon in your system tray or menu bar to see when your next breaks are due.
 
-<img src="/stretchly/img/tray.png" style="height:280px;">
+<img src="/stretchly/img/tray-tooltip.png" style="height:220px;" alt="Next Mini break in about 1 minute and next Long break after 1 Mini break">
+
+Clicking the *Stretchly* icon in your system tray or menu bar will display the current status of breaks, provide menu items with extra functionality, and link to Preferences.
+
+Choose **Pause breaks** from the tray or menu bar to pause breaks for a set time, until morning or indefinitely.
+
+<img src="/stretchly/img/tray.png" style="height:280px;" alt="Stretchly menu with upcoming breaks, Skip to the next, Pause breaks, Reset breaks and Preferences">
+<img src="/stretchly/img/pause-breaks.png" style="height:280px;" alt="Pause breaks menu with timed options, Until morning and Indefinitely">
 
 *Stretchly* is monitoring your idle time, so when you are idle for 5 minutes, breaks will be paused until you return.
 
-*Stretchly* is also monitoring Do Not Disturb mode, so breaks are paused when DnD mode is On.
+*Stretchly* also monitors Do Not Disturb (Focus or Focus assist on some systems), so breaks are paused when it is on.
 
 *Stretchly* follows the theme of your system and is also available in dark mode.
 
@@ -57,23 +64,39 @@ Clicking the *Stretchly* icon in your tray area will display the current status 
 
 When a Stretchly instance is running, the `stretchly` command can be use to interact with it from the command line.
 
-The regular Windows installer adds `stretchly` to PATH, so commands can be run from a new terminal without specifying the full executable path.
+The Stretchly setup file from GitHub Releases adds `stretchly` to PATH on Windows, so commands can be run from a new terminal without specifying the full executable path.
 
 Type `stretchly help` to get a list of all commands and options available as well as some examples.
 
+You can also use the command line to postpone, skip or finish the current break. Use `stretchly last` to start the last break again.
+
 ## Preferences
 
-Most of the preferences can be customized by clicking on the "Preferences" item in the tray menu. (On Windows, to open Preferences, you can also double-click on the tray icon.)
+Most of the preferences can be customized by clicking on the "Preferences" item in the tray or menu bar. (Where supported, you can also double-click on the *Stretchly* icon.)
 
 <img src="/stretchly/img/preferences.png" style="height:500px;">
 
 Preferences are divided into multiple categories and you are encouraged to take some time to make *Stretchly* your own by customizing them.
 
-You can also Restore the defaults to return to the default preferences state.
+You can also select **Restore defaults** on the **Settings** tab to return to the default preferences.
+
+For example, on the **Schedule** tab you can change how often you take breaks and how long they last.
+
+<img src="/stretchly/img/schedule.png" style="height:500px;" alt="Schedule showing 20-second Mini breaks every 10 minutes and 5-minute Long breaks every 30 minutes">
+
+On the **Theme** tab, you can choose a break color, sound and icon for the tray or menu bar.
+
+<img src="/stretchly/img/theme.png" style="height:500px;" alt="Theme tab with Green clouds selected, sound options and settings for the tray or menu bar icon">
+
+Open **Sync Preferences** from the tray or menu bar and sign in with GitHub or Patreon to sync your preferences. You can compare your preferences with a saved backup before restoring it.
+
+<img src="/stretchly/img/sync-preferences.png" style="max-width:100%; height:auto;" alt="Sync Preferences showing different Mini break colors on this device and in the saved backup">
 
 ## Advanced Preferences
 
-While the most of the preferences can be edited via the app, some options and values are not available to make the app easy to understand and setup.
+Open **Advanced Preferences** or **Sync Preferences** from the tray or menu bar to access those features. While most preferences can be edited via the app, some options and values are kept out of the interface to make the app easy to understand and set up.
+
+<img src="/stretchly/img/advanced-preferences.png" style="max-width:100%; height:auto;" alt="Advanced Preferences showing notification timing and postponement limits for Mini and Long breaks">
 
 All preferences are saved in a JSON file, so you can set Stretchly in the way you need. Use the `Ctrl/Cmd + D` shortcut while viewing the About section of Preferences, to show debug info and display a clickable link to the preferences file.
 
@@ -83,44 +106,44 @@ To make sure that all works as expected, it's always good idea to check that for
 
 After you make changes to preferences files, some of the values being shown in Preferences or elsewhere might show incorrect value, as the UI is expecting specific values and is not handling cases where user makes manual changes to preferences file.
 
-Some of the extra preferences are available in Contributor Preferences for [Contributors](#contributor-preferences). Those are marked by [![Contributor Preferences](https://img.shields.io/badge/Contributor_Preferences-✔-success)](#contributor-preferences) badge.
+Some extra preferences are available to [contributors](#support-stretchly) in Advanced Preferences. They are marked with the [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#support-stretchly) badge.
 
 Preferences marked with ![Not Reliable](https://img.shields.io/badge/Not_Reliable-β-yellow) might not work correctly and might break *Stretchly*. Use at own risk.
 
-**Note:** Before 1.0, Mini breaks and Long breaks were called Microbreaks and Breaks, respectively. To keep the upgrade smooth they still use that name in preferences file and in code.
+**Note:** Before 1.0, Mini breaks and Long breaks were called Microbreaks and Breaks, respectively. Since 1.23, settings using the previous break preference names are migrated automatically; current preference names use `miniBreak` and `longBreak`.
 
 #### Preferences editable in the app
 
 Here are the preferences editable via the app. If values in the app does not suite your style, you could edit them maually:
 
-- `microbreakDuration` - duration of Mini break (ms)
-- `microbreakInterval` - interval of Mini break (ms)
-- `breakDuration` - duration of Long break (ms)
-- `breakInterval` - interval of Long break (Mini breaks)
-- `breakNotification` - show notification before Mini break
-- `microbreakNotification` - show notification before Long break
-- `microbreak` - enable Mini breaks
-- `break` - enable Long breaks
-- `microbreakStrictMode` - enable strict mode for Mini breaks
-- `breakStrictMode` - enable strict mode for Long breaks
-- `mainColor` - theme color code (for Long breaks),
-- `miniBreakColor` - theme color code (for Mini breaks),
+- `miniBreakDuration` - duration of Mini break (ms)
+- `miniBreakInterval` - interval of Mini break (ms)
+- `longBreakDuration` - duration of Long break (ms)
+- `longBreakInterval` - interval of Long break (Mini breaks)
+- `longBreakNotification` - show notification before Long break
+- `miniBreakNotification` - show notification before Mini break
+- `miniBreak` - enable Mini breaks
+- `longBreak` - enable Long breaks
+- `miniBreakStrictMode` - enable strict mode for Mini breaks
+- `longBreakStrictMode` - enable strict mode for Long breaks
+- `longBreakColor` - theme color code for Long breaks
+- `miniBreakColor` - theme color code for Mini breaks
 - `transparentMode` - show break windows as transparent
-- `longBreakAudio` - sound theme name (for Long breaks)
-- `miniBreakAudio` - sound theme name (for Mini breaks)
+- `longBreakEndSound` - sound at the end of Long breaks
+- `miniBreakEndSound` - sound at the end of Mini breaks
 - `fullscreen` - show breaks in fullscreen mode
 - `ideas` - show break ideas
 - `naturalBreaks` - monitor idle time
 - `allScreens` - show breaks on all screens
 - `language` - language
 - `useMonochromeTrayIcon` - use monochrome icon
-- `trayIconStyle` - icon style for menubar: default, time to break, or progress to break
+- `trayIconStyle` - icon style for the tray or menu bar: default, time to break, or progress to break
 - `silentNotifications` - enable sounds
-- `monitorDnd` - monitor DND mode
+- `monitorDnd` - monitor Do Not Disturb mode
 - `checkNewVersion` - check for new versions
 
 #### Editing break ideas
-In the preferences file, change `useIdeasFromSettings: false,` to `useIdeasFromSettings: true,` and edit `breakIdeas` and `microbreakIdeas`.
+In the preferences file, change `useIdeasFromSettings: false,` to `useIdeasFromSettings: true,` and edit `longBreakIdeas` and `miniBreakIdeas`.
 
 Note that when a new *Stretchly* version with new break ideas is out, your custom ideas will not be overwritten. You can reset break ideas to the latest defaults when you "Restore defaults" from Preferences window.
 
@@ -138,7 +161,7 @@ You can use simple HTML formatting in custom break ideas to enhance their appear
 
 **Using links:**
 ```json
-"breakIdeas": [
+"longBreakIdeas": [
   {
     "data": ["<b>Stretch Time!</b>", "Try this <a href=\"https://example.com/stretch\">stretching routine</a>"],
     "enabled": true
@@ -151,7 +174,7 @@ You can use simple HTML formatting in custom break ideas to enhance their appear
 Place your images in the `images` folder inside Stretchly's user data directory (see Preferences → About → Debug info for the exact location). Then reference them by filename only:
 
 ```json
-"breakIdeas": [
+"longBreakIdeas": [
   {
     "data": ["<b>Desk Yoga</b>", "Try this pose: <img src=\"yoga-pose.png\" width=\"200\">"],
     "enabled": true
@@ -162,7 +185,7 @@ Supported image formats: PNG, JPEG, WebP, GIF. Only images from the local `image
 
 Stretchly sanitizes all HTML to keep break windows secure by removing any unsupported tags or unsafe content.
 
-#### Editing break notification interval [![Contributor Preferences](https://img.shields.io/badge/Contributor_Preferences-✔-success)](#contributor-preferences)
+#### Editing break notification interval [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#support-stretchly)
 In the preferences file, change `breakNotificationInterval: 30000,` to whatever value you want. 30000 is 30 seconds. Same goes for Mini breaks.
 
 #### Editing sunrise time to pause breaks until morning
@@ -174,22 +197,29 @@ E.g. if you live in Boston you would set:
 `posLatitude: 42.3,`
 `posLongitude: 71`
 
-#### Editing postpone functionality [![Contributor Preferences](https://img.shields.io/badge/Contributor_Preferences-✔-success)](#contributor-preferences)
-In the preferences file, you can edit `microbreakPostpone` and `breakPostpone` to enable or disable the ability to postpone breaks, `microbreakPostponeTime` and `breakPostponeTime` to change the postpone time in milliseconds, `microbreakPostponesLimit` and `breakPostponesLimit` to change the number of allowed postpones per break, and finally, `microbreakPostponableDurationPercent` and `breakPostponableDurationPercent` to change the percentage of the break during which the user can postpone it.
+#### Editing postpone functionality [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#support-stretchly)
+In the preferences file, you can edit `miniBreakPostpone` and `longBreakPostpone` to enable or disable the ability to postpone breaks, `miniBreakPostponeTime` and `longBreakPostponeTime` to change the postpone time in milliseconds, `miniBreakPostponesLimit` and `longBreakPostponesLimit` to change the number of allowed postpones per break, and finally, `miniBreakPostponableDurationPercent` and `longBreakPostponableDurationPercent` to change the percentage of the break during which the user can postpone it.
 
-#### New version notification [![Contributor Preferences](https://img.shields.io/badge/Contributor_Preferences-✔-success)](#contributor-preferences)
+#### New version notification [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#support-stretchly)
 In the preferences file, set `notifyNewVersion: false,` to disable new version notification.
 
-#### Sounds at the start of breaks [![Contributor Preferences](https://img.shields.io/badge/Contributor_Preferences-✔-success)](#contributor-preferences)
+#### Sounds at the start of breaks [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#support-stretchly)
 To configure the sound when a break starts, set for example `"miniBreakStartSound": "crystal-glass"`. Same for `longBreakStartSound`. Accepted values: `silence`, `crystal-glass`, `wind-chime`, `tic-toc`, `reverie`. Setting the value to `silence` means no sound will be played.
 
 #### Different sound for Mini and Long breaks
-To play different sound for Mini breaks, set `miniBreakAudio` to desired value (`crystal-glass`, `silence`, `tic-toc`, `wind-chime`).
+To use a different end sound for Mini breaks, set `miniBreakEndSound` to your desired value, e.g. `wind-chime`. Use `longBreakEndSound` for Long breaks. Choosing a sound in Preferences sets both end sounds.
+
+#### Custom break sounds
+To use your own sounds, put WAV files in the `audio` folder inside Stretchly's user data directory. Open it from Preferences → About by pressing `Ctrl/Cmd + D` and clicking `audioFolder`.
+
+To replace a sound from Preferences, name your file `crystal-glass.wav`, `wind-chime.wav`, `tic-toc.wav`, or `reverie.wav`. Stretchly will use your file whenever that sound plays, including previews. Delete the file to restore the original sound.
+
+You can also use your own filename, for example `my-sound.wav`. In the preferences file, set `"miniBreakEndSound": "my-sound"` or `"longBreakEndSound": "my-sound"`. The same works for `miniBreakStartSound` and `longBreakStartSound`. Leave out `.wav` in these settings. Only `.wav` files are supported; `silence` always stays silent.
 
 #### Different color theme for Mini and Long breaks
-To have different theme for Mini breaks, set `miniBreakColor` to desired value, ie `#123456`.
+To use a different theme for Mini breaks, set `miniBreakColor` in the preferences file to your desired color, e.g. `#123456`. Use `longBreakColor` for Long breaks.
 
-#### Natural breaks inactivity time [![Contributor Preferences](https://img.shields.io/badge/Contributor_Preferences-✔-success)](#contributor-preferences)
+#### Natural breaks inactivity time [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#support-stretchly)
 In the preferences file, set `naturalBreaksInactivityResetTime` to your preferred value (in milliseconds greater than than 20000ms). This is an idle time length, after which *Stretchly* breaks will be paused until the user resumes activity.
 
 You can also set `naturalBreaksCheckInterval` in milliseconds: how often idle time is checked. A higher number means lower CPU and energy usage, but slightly less responsive detection. Default value is `2000` which is 2 seconds.
@@ -197,7 +227,7 @@ You can also set `naturalBreaksCheckInterval` in milliseconds: how often idle ti
 #### Do Not Disturb check interval
 In the preferences file, set `monitorDndCheckInterval` in milliseconds: how often Do Not Disturb status is checked. A higher number means lower CPU and energy usage, but slightly less responsive detection. On macOS and Linux this check can be relatively expensive, so increasing it can noticeably lower energy usage. Default value is `2000` which is 2 seconds.
 
-#### Volume for break sounds [![Contributor Preferences](https://img.shields.io/badge/Contributor_Preferences-✔-success)](#contributor-preferences)
+#### Volume for break sounds [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#support-stretchly)
 In the preferences file, set `volume` to your preferred value. Default value is `1`, which is 100% volume. Set it, for example, to `0.61` for 61% volume. This applies to both start and end break sounds.
 
 #### Postpone/finish break shortcut
@@ -223,17 +253,22 @@ Toggling between Pause breaks and running breaks.
 
 In the preferences file, set `pauseBreaksToggleShortcut` to your preferred value. We do not validate this input, so please check [Electron's documentation](https://www.electronjs.org/docs/latest/tutorial/keyboard-shortcuts#accelerators) for available values for key and modifier. When a given accelerator is already taken by other applications, this call will silently fail. This behavior is intended by operating systems, since they don't want applications to fight for global shortcuts.
 
-#### Pause breaks for duration shortcuts
+#### Pause breaks durations and shortcuts
 
-You can also set shortcuts to pause breaks for a specific duration by modifying the following values in the preferences file:
+In the preferences file, set `pauseBreaksDurations` to define the timed options in the Pause breaks menu, in the listed order. Each entry has a `duration` in milliseconds and an optional global `shortcut`. For example:
 
-- `pauseBreaksFor30MinutesShortcut`
-- `pauseBreaksFor1HourShortcut`
-- `pauseBreaksFor2HoursShortcut`
-- `pauseBreaksFor5HoursShortcut`
-- `pauseBreaksUntilMorningShortcut`
+```json
+"pauseBreaksDurations": [
+  { "duration": 1800000, "shortcut": "" },
+  { "duration": 5400000, "shortcut": "CmdOrCtrl+Shift+P" }
+]
+```
 
-If you'd like to disable the shortcuts, set value to empty string `""`. That's the default value as well.
+The defaults are 30 minutes, 1 hour, 2 hours and 5 hours, with shortcuts disabled. Use positive multiples of `60000` up to `2147460000`. Invalid entries are skipped; a value that isn't a list falls back to the defaults. Set `[]` to remove timed options and their shortcuts. Until morning and Indefinitely remain available.
+
+Omit `shortcut` or set it to `""` to disable it. See [Electron's accelerator documentation](https://www.electronjs.org/docs/latest/tutorial/keyboard-shortcuts#accelerators) for supported shortcuts. Shortcuts already used by other applications may be unavailable. Existing fixed-duration shortcut preferences are migrated automatically into this list.
+
+The separate `pauseBreaksUntilMorningShortcut` preference sets the Until morning shortcut and defaults to `""` (disabled).
 
 #### Skip to the next break shortcut
 
@@ -247,7 +282,7 @@ In the preferences file, set `resetBreaksShortcut` to your preferred value. We d
 
 If you'd like to disable the shortcut, set value to empty string `""`. That's the default value as well.
 
-#### Appearance [![Contributor Preferences](https://img.shields.io/badge/Contributor_Preferences-✔-success)](#contributor-preferences)
+#### Appearance [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#support-stretchly)
 In the preferences file, change `themeSource: 'system'` to either `'light'` or `'dark'` to always use the specified theme.
 
 In the preferences file, change `trayIconThemeSource: 'system'` to either `'light'` or `'dark'` to force the tray icon's light or dark variant instead of following the system theme. On Windows, `'system'` follows the Windows mode used by the taskbar. On macOS and Linux, it follows the same light/dark theme as the rest of Stretchly (the OS theme, or whatever `themeSource` is set to). On macOS this affects colour icons only; monochrome icons are tinted by the system.
@@ -255,18 +290,30 @@ In the preferences file, change `trayIconThemeSource: 'system'` to either `'ligh
 #### Break window color
 In the preferences file, change `mainColor` to whatever color you like.
 
-#### Welcome window [![Contributor Preferences](https://img.shields.io/badge/Contributor_Preferences-✔-success)](#contributor-preferences)
+#### Welcome window [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#support-stretchly)
 To show the Welcome window again on the next start, change `"isFirstRun"` to `true`.
 
-#### Theme transparency [![Contributor Preferences](https://img.shields.io/badge/Contributor_Preferences-✔-success)](#contributor-preferences)
+#### Theme transparency [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#support-stretchly)
 To specify how solid the break window should be when Theme transparency is enabled, set the value of `opacity` from `0` to `1` (which is in turn 0 to 100%). If you want the break window to have a blurred background, set the value of `blurredBackground` to `true` (for macOS only).
 
-#### Break window size [![Contributor Preferences](https://img.shields.io/badge/Contributor_Preferences-✔-success)](#contributor-preferences)
+#### Break background images
+To show local images behind Mini and Long breaks, set `breakBackgroundImage` to `true` and `breakImageFolder` to an absolute folder path. By default, `breakBackgroundImage` is `false` and the folder is empty.
+
+Stretchly loads PNG, JPG, JPEG and WebP files from that folder at startup, without searching subfolders. The list is refreshed on restart, and Flatpak and Snap require a folder accessible from their sandbox. Images rotate randomly, with one image shared by all screens during each break. A dark overlay keeps the text readable; opaque images cover theme transparency and macOS background blur.
+
+If a selected image is unavailable, Stretchly tries another. Empty or unreadable folders and failed image loads keep the original background and write an error to the log.
+
+#### Break window size [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#support-stretchly)
 To specify the size of the break window, set the value of `breakWindowHeight` and `breakWindowWidth` from `0` to `0.99` (which is in turn 0 to 99% of the size of the screen). Don't set 100% as that's fullscreen.
 
-#### Make Stretchly show breaks as regular windows [![Contributor Preferences](https://img.shields.io/badge/Contributor_Preferences-✔-success)](#contributor-preferences) ![Not Reliable](https://img.shields.io/badge/Not_Reliable-β-yellow)
+#### Make Stretchly show breaks as regular windows [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#support-stretchly) ![Not Reliable](https://img.shields.io/badge/Not_Reliable-β-yellow)
 
 If you want Stretchly breaks to act as regular windows (have a titlebar, turn off always on top, be minimizable and focusable) set `showBreaksAsRegularWindows` to `true`.
+
+#### Kiosk mode for full screen breaks on macOS
+On macOS, full-screen breaks use kiosk mode (native full screen), which moves breaks to their own Space with the system slide animation when a break starts and ends. To show full-screen breaks in a window covering the whole screen instead, without animation, uncheck **Use kiosk mode for full screen breaks** in Advanced Preferences or set `useKioskMode` to `false` in the preferences file. Breaks then open on the current Space, including above apps in native full screen, and cover the menu bar and Dock.
+
+This setting only applies when breaks are shown full screen and `showBreaksAsRegularWindows` is `false`. Without kiosk mode, the app that was active before the break stays active behind the break window, so keyboard input still reaches it during the break.
 
 #### Show break countdown only on one screen
 
@@ -279,11 +326,11 @@ By default, when breaks are shown on all screens (`allScreens: true`), the count
 
 This option has no effect when `allScreens` is `false` or when `showBreaksAsRegularWindows` is `true`. Invalid values fall back to `"all"`.
 
-#### Pause/resume breaks only when specific command is running
+#### Control break reminders based on running programs
 
-By editing `appExclusions` in preferences file, you can automatically control when Stretchly breaks are paused.
+By editing `appExclusions` in the preferences file, you can automatically control when Stretchly schedules break reminders based on running programs.
 
-If you want Stretchly to be paused when specific apps are running, you could have this value (breaks are paused when Skype or Atom are running):
+To pause break reminders while any of the listed programs are running, use `"rule": "pause"`:
 
 Linux
 ```
@@ -292,8 +339,8 @@ Linux
         "rule": "pause",
         "active": true,
         "commands": [
-            "/usr/share/skypeforlinux/skypeforlinux",
-            "atom"
+            "/usr/bin/vlc",
+            "signal-desktop"
         ]
     }
 ]
@@ -313,7 +360,7 @@ Windows
 ]
 ```
 
-If you want Stretchly to be running when specific apps are as well, you could have this value (breaks are paused when Skype or Atom are not running):
+To allow break reminders only while at least one listed program is running, use `"rule": "resume"`. Break reminders are paused when none of the listed programs are running:
 
 Linux
 ```
@@ -322,8 +369,8 @@ Linux
         "rule": "resume",
         "active": true,
         "commands": [
-            "/usr/share/skypeforlinux/skypeforlinux",
-            "atom"
+            "/usr/bin/vlc",
+            "signal-desktop"
         ]
     }
 ]
@@ -343,9 +390,13 @@ Windows
 ]
 ```
 
-You can specify multiple values, (as `appExclusions` is array) and Stretchly will take the first one that is marked as `"active": true`. Multiple `commands` can be specified as well. Commands should be case sensitive, but seems like this is not consistent across platforms. Therefore, sometimes, going all lowercase might be needed (this was noticed on Windows). Commands can also be substrings, meaning a rule containing "exe" will trigger when there's any running processes that contains "exe" in its name or cmd properties.
+The `active` setting enables or disables a rule. You can specify multiple rules in `appExclusions`. Stretchly uses only the first rule marked `"active": true`; all later rules are ignored, even if the selected rule matches no running program. Both `pause` and `resume` rules can be present in the file, but they are not combined. If no rule is active, running programs do not affect break reminders.
 
-For Windows, note that paths not specified. This is because on Windows, the API we're using only checks the names of processes being run, which in the vast majority of cases is "process_name.exe". If you try to specify paths, it will not work.
+Within the selected rule, any matching entry in `commands` is enough. Matching uses case-sensitive substrings of the process name or command line reported by the operating system. Match the capitalization as reported, which may differ from the program's display name. For example, `"exe"` matches any process whose reported name or command line contains `"exe"`.
+
+On Windows, use process names such as `librewolf.exe`, without paths. The process-listing API used by Stretchly reports only process names on Windows, so paths will not match.
+
+Manually pausing Stretchly stops monitoring running programs for the duration of that pause. When you resume, or a timed pause ends, monitoring restarts and the selected rule applies again. Resuming does not disable the rule.
 
 You can also specify `appExclusionsCheckInterval` in milliseconds: lower number means more often checks, but also higher CPU usage. Default value is `2000` which is 2 seconds.
 
@@ -360,20 +411,23 @@ In case you have disabled showing of breaks on all monitors, you can specify whi
 - `"cursor"` - monitor where there is cursor
 - `"0"` (or `0`), `"1"`, `"2"` etc, where `"0"` is the first monitor returned by OS and so forth
 
-#### Show current time in breaks [![Contributor Preferences](https://img.shields.io/badge/Contributor_Preferences-✔-success)](#contributor-preferences)
+#### Show current time in breaks [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#support-stretchly)
 
 To show current time in breaks, set the value of `currentTimeInBreaks` from `false` to `true`.
+
+To change the clock's font size, set `currentTimeInBreaksFontSize` to a number in pixels (default `28`). To change how the time is shown, set `currentTimeInBreaksFormat` to a [Luxon format string](https://moment.github.io/luxon/#/formatting?id=table-of-tokens). The default format is `"tt"` (localized time with seconds).
+For example, `"cccc, D, tt"` also shows the weekday and date.
 
 #### Break Health Mode
 Inspired by the screen-edge vignette used in video games to indicate low health, this mode adds a visual indicator around the edges of your break screen. The effect starts subtle and grows more intense each time you skip or postpone a break, and fades back down when you let breaks complete naturally. To enable it, set `breakHealthMode` to `true`.
 
-#### Hide menubar/tray icon [![Contributor Preferences](https://img.shields.io/badge/Contributor_Preferences-✔-success)](#contributor-preferences)
-To hide Stretchly icon in menubar/tray, set the value of `showTrayIcon` from `true` to `false`.
+#### Hide the tray or menu bar icon [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#support-stretchly)
+To hide the *Stretchly* icon in the tray or menu bar, set the value of `showTrayIcon` from `true` to `false`.
 
 Note that this will disable graphical way of opening Stretchly Preferences. To access Preferences, you will have to use command line options (ie: `stretchly preferences` on Linux).
 
-#### Show tray menu in Strict Mode
-If you want to show tray menu even while in Strict mode, set `showTrayMenuInStrictMode` to `true`.
+#### Tray or menu bar access in Strict mode
+If you want to open the *Stretchly* menu from the tray or menu bar even in Strict mode, set `showTrayMenuInStrictMode` to `true`.
 
 #### Show custom message in Preferences
 If you want to show custom message in Preferences, set `customPreferencesMessage` to string of your liking.
@@ -395,13 +449,23 @@ If you want to hide Strict Mode preferences section from the Preferences window,
 
 This might be useful for corporate installations.
 
+#### Hide Sync Preferences
+To hide Sync Preferences from the tray or menu bar, set `hideSyncPreferences` to `true`.
+
+#### Use X11 backend on Wayland
+On Linux Wayland sessions, all break windows can open on one monitor (see [Known issues](#known-issues)). To always use the X11 backend (XWayland), set `forceX11OnWayland` to `true`. Stretchly then restarts with `--ozone-platform=x11` on startup, regardless of whether it was launched from autostart, the app menu or a terminal, so launcher files do not need to be edited.
+
+This has no effect in the Flatpak build, which already uses X11. A `--ozone-platform` switch on the command line is never overridden: if you start Stretchly with one, it will not restart, even with `forceX11OnWayland` set to `true`. If Stretchly starts on Wayland while this preference is off, it writes a note to the log about features that may not work there.
+
+The X11 backend does not fully fix global keyboard shortcuts; on GNOME, for example, they register but only work while an X11 window has focus.
+
 #### Set automatic start from congfig file
 If you want autostart to work based on the value from config file, set `openAtLogin`.
 
 This might be useful for corporate installations.
 
-## Contributor Preferences
-*Stretchly* is free but you can support it by contributing code, translations or money. You will be rewarded by getting access to **Contributor Preferences**, ability to **Sync Preferences**, chat on **Discord** and more!
+## Support Stretchly
+*Stretchly* is free but you can support it by contributing code, translations or money. Supporters can access **Advanced Preferences** and **Sync Preferences**; Patreon supporters can also chat on **Discord**.
 
 You can access contributor features after authenticating with  Github or Patreon in the "Love Stretchly" section of Preferences.
 
@@ -411,14 +475,14 @@ You can access contributor features after authenticating with  Github or Patreon
 
 GitHub Sponsors **does not charge any fees** for sponsorships from user accounts, so 100% of these sponsorships go to the sponsored developer or organization. [Github Sponsors Matching Fund](https://docs.github.com/en/free-pro-team@latest/github/supporting-the-open-source-community-with-github-sponsors/about-github-sponsors#about-the-github-sponsors-matching-fund) will also **match every donation**.
 
-*You will be able to access Contributor Preferences, Sync Preferences.
+*You will be able to access Advanced Preferences and Sync Preferences.
 You won't be able to chat on Discord.*
 
 ### [Sponsoring on Patreon](https://www.patreon.com/hovancik) [![Become a Patron!](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=Patreon&color=success)](https://www.patreon.com/hovancik)
 
 Patreon [has fees](https://support.patreon.com/hc/en-us/articles/360027674431-Creator-fees-breakdown) plus it uses PayPal, which has its fees as well.
 
-*You will be able to access Contributor Preferences, Sync Preferences and Discord chat.*
+*You will be able to access Advanced Preferences, Sync Preferences and Discord chat.*
 
 ### Donating with Crypto currencies
 
@@ -444,7 +508,7 @@ PayPal has fees.
 
 ### [Contributing code](/stretchly/about#development)
 
-*By contributing code (or translations), you will be able to access Contributor Preferences, Sync Preferences.
+*By contributing code (or translations), you will be able to access Advanced Preferences and Sync Preferences.
 You won't be able to chat on Discord.*
 
 ## Development
@@ -486,12 +550,13 @@ You can help to translate Stretchly on [Weblate](https://hosted.weblate.org/enga
 [![Translation status](https://hosted.weblate.org/widgets/stretchly/-/stretchly/horizontal-auto.svg)](https://hosted.weblate.org/engage/stretchly/)
 
 ## Known issues
-- The end break shortcut is disabled on native Wayland because temporary global shortcuts cannot be reliably released. Use the break controls or start Stretchly with the X11 backend (`stretchly --ozone-platform=x11`). On KDE, remove any assignment created by an earlier Stretchly version once in System Settings > Keyboard > Shortcuts.
-- Windows Store build's autostart is not working, so was disabled. To use autostart, install Stretchly with the [regular installer](https://github.com/hovancik/stretchly/releases), or create a shortcut to Stretchly from `shell:AppsFolder` (Win+R) and move it to the `shell:startup` folder (Win+R).
+- On some Wayland setups, global shortcuts can appear configured but fail to work. See [electron/electron#42573](https://github.com/electron/electron/issues/42573). Use the *Stretchly* icon in the tray or menu bar and the break controls, or quit Stretchly and restart with `stretchly --ozone-platform=x11`.
+- Autostart is disabled in the Microsoft Store version of Stretchly. To use autostart, follow the [Windows setup instructions](#windows) to install Stretchly from GitHub Releases, or create a shortcut to Stretchly from `shell:AppsFolder` (Win+R) and move it to the `shell:startup` folder (Win+R).
 - The Snap build may fail to start on native Wayland. Start it with the X11 backend (`stretchly --ozone-platform=x11`) as a workaround. See [#1693](https://github.com/hovancik/stretchly/issues/1693).
-- Wayland multi-display window placement issue puts all break windows on one monitor; start with X11 backend (`stretchly --ozone-platform=x11`) if needed. See [electron/electron#48749](https://github.com/electron/electron/issues/48749).
+- Wayland multi-display window placement issue puts all break windows on one monitor; start with X11 backend (`stretchly --ozone-platform=x11`) if needed, or set [`forceX11OnWayland`](#use-x11-backend-on-wayland) to make Stretchly do it automatically. See [electron/electron#48749](https://github.com/electron/electron/issues/48749).
 
 ### MacOS
+- On macOS 27 and later, Do Not Disturb detection reads active Focus assertions from `~/Library/DoNotDisturb/DB/Assertions.json`. Any active Focus mode pauses breaks when "Show breaks even in Do Not Disturb mode" is unchecked. If the log reports a permission error, allow Stretchly in System Settings > Privacy & Security > Full Disk Access, then quit and reopen it. Read failures are logged and preserve the last detected state (initially off); detection retries at the configured interval. When running from source, permission may instead be needed for the terminal or Electron used to launch Stretchly.
 - users experiencing their Dock hiding after a break, requiring command + tab or a mouse click to get focus back, check System Preferences > Users & Groups > {User} > Login Items. If Hide is checked for Stretchly, uncheck it, it should solve the issue.
 
 ### Windows
@@ -556,6 +621,11 @@ You can help to translate Stretchly on [Weblate](https://hosted.weblate.org/enga
 - pramit-marattha, [@pramit-marattha](https://github.com/pramit-marattha)
 - Benedikt Allendorf, [@BenediktAllendorf](https://github.com/BenediktAllendorf)
 - Haechan Song, [@hcsong213](https://github.com/hcsong213)
+- Simon R. Lincoln, [@simonl65](https://github.com/simonl65)
+- Florian Josef Altendorfer, [@florianaltendorfer](https://github.com/florianaltendorfer)
+- Ayush-kukrety, [@Ayush-kukrety](https://github.com/Ayush-kukrety)
+- lzh-xdu, [@lzh-xdu](https://github.com/lzh-xdu)
+- Ammad Tehseen Khan, [@MAmmaadTehseen](https://github.com/MAmmaadTehseen)
 - Will, [@qubist](https://github.com/qubist)
 - Abhilash Mandaliya, [@abhilashmandaliya](https://github.com/abhilashmandaliya)
 - Masi, [@The-Coding-Classroom](https://github.com/The-Coding-Classroom)

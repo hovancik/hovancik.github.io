@@ -6,8 +6,8 @@ description: Prepare hovancik.net for a new Stretchly release. Use when asked to
 # Prepare a Stretchly website release
 
 Work from the repository root. In `hovancik/stretchly`, use the `release` branch
-as the source of truth when it exists. Otherwise use `main`, or the repository's
-configured default branch if `main` does not exist.
+as the source of truth when it exists. Otherwise use `trunk`, or the repository's
+configured default branch if `trunk` does not exist.
 
 ## Guardrails
 
@@ -23,8 +23,8 @@ configured default branch if `main` does not exist.
 
 1. List the branches in `hovancik/stretchly` and resolve `source_branch`:
    - use `release` when it exists
-   - otherwise use `main`
-   - if `main` does not exist, use the repository's configured default branch
+   - otherwise use `trunk`
+   - if `trunk` does not exist, use the repository's configured default branch
    - if none of these can be resolved, stop and report the missing source branch
 2. Determine the requested semantic version. If it was not provided, read
    `package.json` from `refs/heads/<source_branch>`.
