@@ -1,5 +1,5 @@
 source 'https://rubygems.org'
-ruby '3.4.13'
+ruby '4.1.0'
 
 gem 'middleman', '~> 4.6'
 gem 'middleman-blog', '~> 4.1'
